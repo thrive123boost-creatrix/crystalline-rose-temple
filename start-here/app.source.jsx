@@ -394,7 +394,8 @@ const categories = [
 function StartHereCourse() {
   const STORE = "crt-start-here-v2";
   const saved = (() => { try { return JSON.parse(localStorage.getItem(STORE) || "{}"); } catch (e) { return {}; } })();
-  const [active, setActive] = useState(typeof saved.active === "number" ? saved.active : 0);
+  const urlDay = (() => { try { const d = parseInt(new URLSearchParams(window.location.search).get("day"), 10); return d >= 1 && d <= lessons.length ? d - 1 : null; } catch (e) { return null; } })();
+  const [active, setActive] = useState(urlDay !== null ? urlDay : (typeof saved.active === "number" ? saved.active : 0));
   const [done, setDone] = useState(saved.done || {});
   useEffect(() => {
     try { localStorage.setItem(STORE, JSON.stringify({ active, done })); } catch (e) {}
