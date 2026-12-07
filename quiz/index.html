@@ -186,18 +186,18 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--mint);outline-offse
 
     <div class="actions">
       <a class="btn" id="cta" href="#" target="_blank" rel="noopener noreferrer">Walk through the door 🌹</a>
-      <button class="btn btn-ghost" id="copy">Copy my result</button>
-      <div class="copied" id="copied" role="status"></div>
     </div>
 
     <div class="share">
       <h3>Share your path with the circle 💗</h3>
       <ol>
-        <li>Tap <strong>Copy my result</strong>.</li>
-        <li>Open the Temple's <strong>Community</strong> tab and start a post in <strong>🔮 The Oracle Circle</strong>.</li>
-        <li>Paste your result, add one line about what it confirmed or surprised you, and post. We'll cheer you on! 🌹</li>
+        <li>Tap the button below. Your result is copied and <strong>🔮 The Oracle Circle</strong> opens.</li>
+        <li>Start a new post and paste your result (press and hold, then <strong>Paste</strong>).</li>
+        <li>Add one line about what it confirmed or surprised you, and post. We'll cheer you on! 🌹</li>
       </ol>
-      <a class="btn btn-ghost" style="display:block;text-align:center;text-decoration:none;margin-top:14px" href="https://www.skool.com/the-crystalline-rose-temple-8195?c=3901c569e6d1441795d92e1244a5b4ab" target="_blank" rel="noopener noreferrer">Open 🔮 The Oracle Circle</a>
+      <a class="btn" id="share" style="display:block;text-align:center;text-decoration:none;margin-top:16px" href="https://www.skool.com/the-crystalline-rose-temple-8195?c=3901c569e6d1441795d92e1244a5b4ab" target="_blank" rel="noopener noreferrer">Copy my result &amp; open The Oracle Circle</a>
+      <div class="copied" id="copied" role="status" style="margin-top:10px"></div>
+      <button class="retake" id="copy" style="margin-top:4px">Just copy my result</button>
     </div>
     <button class="retake" id="retake">Retake the diagnostic</button>
   </section>
@@ -408,12 +408,14 @@ async function copyResult(){
       document.body.removeChild(ta);
     } catch (e) {}
   }
-  $("copied").textContent = ok ? "✦ Copied! Paste it in a post in 🔮 The Oracle Circle. 🌹" : "Couldn't copy automatically. Take a screenshot instead, love.";
+  $("copied").textContent = ok ? "✦ Copied! Paste it into your post in 🔮 The Oracle Circle. 🌹" : "Couldn't copy automatically. Take a screenshot instead, love.";
 }
 
 $("start").addEventListener("click", () => { current = 0; answers = new Array(QUESTIONS.length).fill(null); show("s-quiz"); renderQuestion(); });
 $("back").addEventListener("click", () => { if (current > 0) { current--; renderQuestion(); } });
 $("copy").addEventListener("click", copyResult);
+// Copies the result, and the link itself opens The Oracle Circle in a new tab.
+$("share").addEventListener("click", () => { copyResult(); });
 $("retake").addEventListener("click", () => {
   answers = new Array(QUESTIONS.length).fill(null); current = 0; lastResult = null;
   try { localStorage.removeItem(STORE); } catch (e) {}
