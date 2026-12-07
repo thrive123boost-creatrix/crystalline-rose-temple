@@ -133,7 +133,7 @@ const lessons = [
     actions: [
       "Take the Sacred Path Diagnostic (tap the button in Key Concepts).",
       "Tap Copy My Result when your path appears.",
-      "Paste it in the comments of the Day 2 lesson in the Temple Classroom, with one sentence about what it confirmed or surprised you. Your sisters will cheer you on. 🌹",
+      "Share it in a post in 🔮 The Oracle Circle (Community tab), with one sentence about what it confirmed or surprised you. Your sisters will cheer you on. 🌹",
 
     ],
   },

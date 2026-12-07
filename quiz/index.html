@@ -194,8 +194,8 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--mint);outline-offse
       <h3>Share your path with the circle 💗</h3>
       <ol>
         <li>Tap <strong>Copy my result</strong>.</li>
-        <li>Go back to the <strong>Start Here</strong> course in the Temple Classroom.</li>
-        <li>Paste it in the comments of <strong>Day 2</strong>, with one line about what it confirmed or surprised you.</li>
+        <li>Open the Temple's <strong>Community</strong> tab and start a post in <strong>🔮 The Oracle Circle</strong>.</li>
+        <li>Paste your result, add one line about what it confirmed or surprised you, and post. We'll cheer you on! 🌹</li>
       </ol>
     </div>
     <button class="retake" id="retake">Retake the diagnostic</button>
@@ -407,7 +407,7 @@ async function copyResult(){
       document.body.removeChild(ta);
     } catch (e) {}
   }
-  $("copied").textContent = ok ? "✦ Copied! Paste it in the comments of Day 2 in Start Here. 🌹" : "Couldn't copy automatically. Take a screenshot instead, love.";
+  $("copied").textContent = ok ? "✦ Copied! Paste it in a post in 🔮 The Oracle Circle. 🌹" : "Couldn't copy automatically. Take a screenshot instead, love.";
 }
 
 $("start").addEventListener("click", () => { current = 0; answers = new Array(QUESTIONS.length).fill(null); show("s-quiz"); renderQuestion(); });
