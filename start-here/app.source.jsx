@@ -92,7 +92,7 @@ const lessons = [
       { type: "accordion", headline: "Your body is the scoreboard", icon: "🫧",
         body: "Every tap-along starts and ends with a body check-in. Notice where you feel tight, heavy, or stuck, give it a number from 0 to 10, and check it again afterward. No story, no judgment. Watch your shoulders drop and the whites of your eyes brighten. That's how you'll know it's working, and it's how I knew, long before I ever believed in it." },
       { type: "callout", style: "gradient", headline: "Share the Temple from day one 💗",
-        body: "Love it in here already? Your own invite link is waiting for you. Tap INVITE PEOPLE on the Temple's community page (or find it in your Skool Settings under Affiliates) and copy it. Every time you tell a friend about the Temple, send that link, and ask her to join right on the device where she opened it, so Skool knows it was you. One friend who joins can cover your whole membership. The full how-to is on Day 7. 🌹" },
+        body: "Love it in here already? Your own invite link is waiting for you. Tap INVITE PEOPLE on the Temple's community page (or find it in your Skool Settings under Affiliates) and copy it. Every time you tell a friend about the Temple, send that link, and ask her to join right on the device where she opened it, so Skool knows it was you. Three friends who join can cover your whole membership (founders, just one). The full how-to is on Day 7. 🌹" },
       { type: "pullquote",
         text: "Trust your inner wisdom. It's been right all along." },
     ],
