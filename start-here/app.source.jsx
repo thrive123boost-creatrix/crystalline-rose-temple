@@ -509,7 +509,7 @@ function StartHereCourse() {
           <div className="topbar-title">{CONFIG.COMMUNITY_NAME} · <em>Start Here</em></div>
         </div>
         <div className="topbar-nav">
-          <span className="topbar-link active">Classroom</span>
+          <a className="topbar-link active" href="https://www.skool.com/the-crystalline-rose-temple-8195/classroom" target="_blank" rel="noopener noreferrer" style={{textDecoration:"none",cursor:"pointer"}}>Classroom ↗</a>
         </div>
       </div>
 
@@ -2830,7 +2830,8 @@ a.vip-ready-link:hover{color:var(--cyan);border-bottom-color:var(--cyan)}
   .mock-sb-arrow,.mock-pop-arrow{position:static;transform:none;margin-top:8px;text-align:center;display:block}
 }
 @media(max-width:768px){
-  .topbar-nav{display:none}
+  .topbar-nav{gap:12px}
+  .topbar-link{font-size:11px !important}
   .mobile-toggle{display:block}
   .layout{position:relative}
   .sidebar{position:absolute;left:0;top:0;bottom:0;z-index:100;transform:translateX(-100%);transition:transform .25s ease;box-shadow:4px 0 24px rgba(0,0,0,0.5)}
