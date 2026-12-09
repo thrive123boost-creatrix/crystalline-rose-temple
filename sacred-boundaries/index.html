@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sacred Boundaries</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tender, warm, unhurried; a sister guiding you, never a lecture.
+   IDEA: an oracle spread. Each step is a card you turn over; your words come back as a card you can keep.
+   PICTURE: the working tool itself, with your finished "Loving No" rendered as a glowing card.
+   COLOUR and TYPE: Crystalline Rose Temple night indigo, rose accent, soft teal support; Cormorant Garamond titles, Nunito Sans body.
+   LAYOUT: modest title, step tabs, one calm column per step, cards stacked; stacks cleanly on phones. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf6f8,#141127);--panel:light-dark(#ffffff,#1e1a38);--line:light-dark(#ecdde4,#322c55);
+--ink:light-dark(#2a2238,#efe9f7);--soft:light-dark(#6b6078,#b7add0);
+--rose:light-dark(#b8336a,#f07aa8);--rosebg:light-dark(#fbe7ef,#3a2246);--teal:light-dark(#0f7f77,#6fd8cc);--tealbg:light-dark(#e3f5f3,#17363b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,6vw,50px)}h2{font-size:clamp(26px,4vw,34px)}h3{font-size:22px}
+.wrap{max-width:820px;margin:0 auto;padding:clamp(24px,4vw,48px) max(5vw,16px) 64px}
+header p{color:var(--soft);margin:.5rem 0 0;max-width:60ch}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin:28px 0 24px;padding-bottom:4px}
+.tabs a{flex:none;text-decoration:none;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:10px 18px;font-weight:600;min-height:44px;display:flex;align-items:center;gap:8px}
+.tabs a[aria-current=page]{background:var(--rose);border-color:var(--rose);color:light-dark(#fff,#1a1430)}
+.tabs b{font-family:"Cormorant Garamond",serif;font-size:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,30px);margin:0 0 18px;box-shadow:0 10px 30px -18px light-dark(#b8336a55,#00000099)}
+.lead{color:var(--soft);margin:.4rem 0 1.2rem}
+.q{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.q:first-of-type{border-top:0}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button,.chip{font:inherit;font-size:15px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true],.chip[aria-pressed=true]{background:var(--rosebg);border-color:var(--rose);color:var(--rose);font-weight:700}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:.4rem 0 1rem}
+label{display:block;font-weight:700;margin:1.1rem 0 .3rem}
+label small{font-weight:400;color:var(--soft)}
+input,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+textarea{min-height:88px;resize:vertical}
+.btn{font:inherit;font-weight:700;border:0;border-radius:999px;padding:12px 22px;min-height:44px;cursor:pointer;background:var(--rose);color:light-dark(#fff,#1a1430)}
+.btn.ghost{background:transparent;color:var(--rose);border:1px solid var(--rose)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.oracle{position:relative;border-radius:20px;padding:clamp(22px,4vw,36px);background:radial-gradient(120% 90% at 50% 0%,light-dark(#fff3f8,#2c2152),light-dark(#fde9f1,#1a1534));border:1px solid var(--rose);margin-top:22px;overflow:hidden}
+.oracle::before{content:"";position:absolute;inset:10px;border:1px solid light-dark(#b8336a33,#f07aa833);border-radius:14px;pointer-events:none}
+.oracle h3{color:var(--rose);font-style:italic;font-weight:500;margin-bottom:.6rem}
+.oracle .say{font-family:"Cormorant Garamond",serif;font-size:clamp(22px,3.4vw,27px);line-height:1.35}
+.note{background:var(--tealbg);border-radius:14px;padding:14px 16px;margin-top:16px;font-size:15.5px}
+.note b{color:var(--teal)}
+.result{margin-top:20px}
+.meter{height:12px;background:var(--line);border-radius:99px;overflow:hidden;margin:.6rem 0 1rem}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--rose));border-radius:99px;transition:width .6s ease}
+ul.tips{padding-left:1.2rem;margin:.4rem 0 0}ul.tips li{margin:.35rem 0}
+.they{border-left:3px solid var(--rose);padding:6px 0 6px 16px;font-family:"Cormorant Garamond",serif;font-size:24px;font-style:italic;margin:14px 0}
+.hidden{display:none}
+.safety{font-size:15px;color:var(--soft);border-top:1px solid var(--line);margin-top:32px;padding-top:16px}
+.small{font-size:14px;color:var(--soft)}
+a{color:var(--rose)}
+@media(max-width:600px){.q{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.meter i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Sacred Boundaries</h1>
+  <p>A gentle practice space from The Crystalline Rose Temple for big hearts who give and give. Meet the pattern you've been carrying, find your words, rehearse the hard moment, then release the guilt. None of this makes you wrong, love. 🌹</p>
+</header>
+
+<nav class="tabs" aria-label="Steps">
+  <a href="#check"><b>I</b> Check in</a>
+  <a href="#words"><b>II</b> Find your words</a>
+  <a href="#practice"><b>III</b> Role-play</a>
+  <a href="#release"><b>IV</b> Release &amp; share</a>
+</nav>
+
+<section id="v-check" class="view">
+  <div class="card">
+    <h2>Where is your energy leaking?</h2>
+    <p class="lead">Answer honestly. There's no wrong answer, only information. 🌹</p>
+    <div id="quiz"></div>
+    <div class="row"><button class="btn" id="score">See my reading</button></div>
+    <div id="qres" class="result hidden"></div>
+  </div>
+  <div class="card">
+    <h2>Which pattern have you been carrying?</h2>
+    <p class="lead">These patterns aren't flaws, love. They're how you stayed safe, and they worked. That's why they still run quietly in the background. But the same strategy that got you here can start capping what wants to come next. Tap the one that feels most like you.</p>
+    <div class="chips" id="pat"></div>
+    <div id="patres" class="result"></div>
+    <div class="note"><b>A gentle question to sit with:</b> what if what you want right now is still being filtered through that old wound? Sometimes “more money” is really safety and proof of worth. Sometimes “more visibility” is the part of you that felt overlooked, still wanting to be seen. Sometimes “love” is a space you never learned to hold for yourself. You don't heal by getting the thing. You heal by coming home to your own truth, steady and authentically you. 🩵</div>
+  </div>
+</section>
+
+<section id="v-words" class="view hidden">
+  <div class="card">
+    <h2>Find your words</h2>
+    <p class="lead">Fill in a few lines and your boundary comes back to you as words you can actually say.</p>
+    <label>Who is this conversation with?</label>
+    <div class="chips" id="who"></div>
+    <label for="name">Their name <small>(optional)</small></label>
+    <input id="name" placeholder="Mom" value="Jenna">
+    <label for="what">What keeps happening? <small>Finish: "I can't keep…"</small></label>
+    <input id="what" value="driving Mom to every appointment on my own">
+    <label for="need">What do you need? <small>Finish: "I need…"</small></label>
+    <input id="need" value="us to share her appointments">
+    <label for="offer">What can you offer? <small>Finish: "I can…" (optional)</small></label>
+    <input id="offer" value="take every Tuesday appointment">
+    <label>How do you want to say it?</label>
+    <div class="seg" id="tone"></div>
+    <p class="small">Sample answers are filled in so you can see how it works. Replace them with your own.</p>
+    <div class="oracle" aria-live="polite">
+      <h3>Your Loving No</h3>
+      <p class="say" id="script"></p>
+    </div>
+    <div id="whynote"></div>
+    <div class="row"><button class="btn" id="copy">Copy my words</button><a class="btn ghost" href="#practice">Practice saying it →</a></div>
+  </div>
+</section>
+
+<section id="v-practice" class="view hidden">
+  <div class="card">
+    <h2>Role-play the hard moment</h2>
+    <p class="lead">Most boundaries get tested. Pick how they might push back, answer in your own words, then turn the card for guidance.</p>
+    <div class="chips" id="push"></div>
+    <div class="they" id="theysay"></div>
+    <label for="mine">What would you say back?</label>
+    <textarea id="mine" placeholder="Type your answer, then turn the card…"></textarea>
+    <div class="row"><button class="btn" id="reveal">Turn the card</button><button class="btn ghost" id="shuffle">Shuffle a new one</button></div>
+    <div id="guide" class="hidden"></div>
+  </div>
+</section>
+
+<section id="v-release" class="view hidden">
+  <div class="card">
+    <h2>Release &amp; share</h2>
+    <p class="lead">Guilt after a boundary doesn't mean you did something wrong. It often means you did something new.</p>
+    <div id="myaff"></div>
+    <h3>Tap it out</h3>
+    <p>Tap the side of your hand (the karate chop point) and say three times:</p>
+    <div class="oracle"><p class="say">"Even though I feel guilty for saying no, I deeply and completely love and accept myself. My needs matter too."</p></div>
+    <p>Then tap through your points: eyebrow, side of eye, under eye, under nose, chin, collarbone, under arm, top of head, saying <em>"This guilt… it's safe to let it go… I'm allowed to protect my energy."</em></p>
+    <h3 style="margin-top:22px">Call in support</h3>
+    <ul class="tips">
+      <li>🪽 Ask Archangel Michael to wrap you in his blue shield of protection and courage before and after the conversation.</li>
+      <li>💎 Hold black tourmaline or smoky quartz to ground your energy.</li>
+      <li>🌹 Revisit the Sovereign Space rituals in the Temple classroom to seal your field.</li>
+    </ul>
+    <h3 style="margin-top:22px">Reflect</h3>
+    <ul class="tips">
+      <li>How did my body feel before, during and after?</li>
+      <li>What went better than I feared?</li>
+      <li>What would I say differently next time?</li>
+    </ul>
+    <div class="note"><b>Share with the circle.</b> Tell us the boundary you set, who it was with and how it went, or ask for suggestions before you have the conversation. Celebrate how it went in <a href="https://www.skool.com/the-crystalline-rose-temple-8195?c=59d23825b7174d82b252e4d3283aa72a" target="_blank" rel="noopener noreferrer">💫 Frequency Wins &amp; Celebration</a>, or ask for support in <a href="https://www.skool.com/the-crystalline-rose-temple-8195?c=1dfdbeaac43e4b918f48439a1ffaf3d6" target="_blank" rel="noopener noreferrer">🌊 Sacred Waters</a>. And bring it to Tea &amp; Cards on Friday so we can role-play it together, live. ☕🃏</div>
+  </div>
+</section>
+
+<p class="safety">This practice space is for support and learning, not a substitute for therapy. If you ever feel unsafe with someone, don't confront them alone. In the U.S. you can reach the National Domestic Violence Hotline at 1-800-799-7233 or thehotline.org, or call 911 in an emergency.</p>
+</div>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+
+/* ---- I. Check in ---- */
+const qs=["I say yes before I've checked whether I actually want to.","I feel guilty when I rest or do something just for me.","I explain or apologize a lot when I say no.","I'm the one everyone calls when something needs doing.","I feel resentful after helping, then feel bad for feeling resentful.","I avoid conflict, even when something isn't fair to me.","Someone in my life twists my words or makes me feel like the problem.","I give more than I get back in at least one close relationship.","I feel drained after time with certain people.","I don't know what I need until I'm already exhausted."];
+const ans=qs.map(()=>null);
+$('quiz').innerHTML=qs.map((q,i)=>`<div class="q"><span>${esc(q)}</span><div class="seg" data-i="${i}">${["Rarely","Sometimes","Often"].map((l,v)=>`<button type="button" data-v="${v}" aria-pressed="false">${l}</button>`).join('')}</div></div>`).join('');
+$('quiz').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const g=b.parentElement;ans[+g.dataset.i]=+b.dataset.v;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+$('score').addEventListener('click',()=>{
+  const done=ans.filter(v=>v!==null).length,r=$('qres');r.classList.remove('hidden');
+  if(done<qs.length){r.innerHTML=`<p class="small">Answer all ${qs.length} to see your reading (${done} done).</p>`;return}
+  const s=ans.reduce((a,b)=>a+b,0),pct=Math.round(s/20*100),taker=ans[6]===2;
+  const lvl=s>=14?{t:"The Over-Giver",d:"You've been pouring from an empty cup for a long time. Your big heart is a gift, and it needs a container. Start with one small boundary this week, with someone safe."}
+  :s>=7?{t:"The Awakening Giver",d:"You can feel where you're over-giving, and you're starting to choose differently. Practice the words before the moment comes, so they're ready when you need them."}
+  :{t:"The Grounded Giver",d:"You give from a full cup most of the time. Keep honoring that, and use this space for the one or two relationships that still pull at you."};
+  r.innerHTML=`<div class="oracle"><h3>Your reading</h3><p class="say">${lvl.t}</p><div class="meter" aria-label="Over-giving ${pct}%"><i style="width:0"></i></div><p>${lvl.d}</p>${taker?`<div class="note"><b>You marked that someone often twists your words.</b> With people like this, shorter boundaries work best: say it once, don't over-explain, and protect your energy before and after. The "Firm &amp; brief" style in step II is made for this.</div>`:''}</div><div class="row"><a class="btn" href="#words">Find your words →</a></div>`;
+  requestAnimationFrame(()=>r.querySelector('.meter i').style.width=pct+'%');
+});
+
+/* ---- Patterns (Sylvia's five) ---- */
+const PAT=[
+ {k:"lone",e:"🛡️",n:"The Lone Carrier",old:"I don't need anyone. No one was there for me, so I learned to carry it all myself.",gift:"You became strong, capable and reliable. People know they can count on you.",shift:"Stop proving you can do it alone. Let yourself be open to support and collaboration. No chasing, no isolating, just letting the right people and the right light meet you.",aff:"I choose to be held. I choose to be supported. I no longer believe I must carry it all alone. I welcome support with ease and grace."},
+ {k:"giver",e:"💗",n:"The Over-Giver",old:"I'll be loved if I'm useful. I'm only valued for what I do.",gift:"Your big heart has held so many people. You notice what everyone needs.",shift:"Stop giving to get. Let your giving be an expression of your overflow, not the price of being loved. And let yourself receive without guilt, as freely as you give.",aff:"My overflow is mine to decide. I give from fullness, and I receive with an open heart."},
+ {k:"perfect",e:"✨",n:"The Perfectionist",old:"If I get it right, I'll be safe. It isn't safe for me to make mistakes.",gift:"Your care for detail and quality is a real gift. You never do anything halfway.",shift:"Stop shaping everything for approval. Begin before it's perfect and refine as you go. Movement is safety now. Trust your own inner signal and let yourself be expressed.",aff:"I'm allowed to begin before it's perfect. I refine in motion, and I trust my own knowing."},
+ {k:"shift",e:"🎭",n:"The Shapeshifter",old:"I'll become whatever they need me to be. Who I really am isn't enough.",gift:"You read a room beautifully and you know how to make others comfortable.",shift:"Let them meet the real you. Your magnetism is your energy, your story and your lived truth. Your most aligned blessings come from the places where you let yourself be fully you.",aff:"I am enough exactly as I am. The right people are drawn to the real me."},
+ {k:"control",e:"🌊",n:"The Controller",old:"If I manage everything, I won't get hurt. I don't trust life.",gift:"You're a natural leader. You see what's coming and you keep things moving.",shift:"Stop gripping the outcome. Keep moving toward what you want, just without the tension. Release control and let Source take the wheel.",aff:"I decide, I move, I trust, and life responds."}
+];
+const PKEY="crt-boundary-pattern";
+function showPat(k){
+  const p=PAT.find(x=>x.k===k); if(!p) return;
+  $('pat').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
+  $('patres').innerHTML=`<div class="oracle"><h3>${p.e} ${esc(p.n)}</h3><p class="small"><b>The old belief:</b> “${esc(p.old)}”</p><p class="small"><b>How it kept you safe:</b> ${esc(p.gift)}</p><p><b>The shift:</b> ${esc(p.shift)}</p><p class="say">“${esc(p.aff)}”</p></div><div class="row"><a class="btn" href="#words">Find your words →</a></div>`;
+  $('myaff').innerHTML=`<div class="oracle" style="margin:0 0 22px"><h3>Your affirmation · ${p.e} ${esc(p.n)}</h3><p class="say">“${esc(p.aff)}”</p></div>`;
+  try{localStorage.setItem(PKEY,k)}catch(_){}
+}
+$('pat').innerHTML=PAT.map(p=>`<button type="button" class="chip" data-k="${p.k}" aria-pressed="false">${p.e} ${esc(p.n)}</button>`).join('');
+$('pat').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showPat(b.dataset.k)});
+try{const s=localStorage.getItem(PKEY);if(s)showPat(s)}catch(_){}
+
+/* ---- II. Find your words ---- */
+const whos=[["parent","A parent I care for"],["sibling","A sibling"],["partner","My partner"],["child","My adult child"],["friend","A friend"],["work","Work or a client"],["taker","Someone who twists my words"]];
+const tones=[["soft","Soft & warm"],["clear","Clear & kind"],["firm","Firm & brief"]];
+let who="sibling",tone="soft";
+const mkChips=(el,list,cur,set)=>{el.innerHTML=list.map(([k,l])=>`<button type="button" class="chip" data-k="${k}" aria-pressed="${k===cur}">${esc(l)}</button>`).join('');el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;set(b.dataset.k);el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));build()})};
+mkChips($('who'),whos,who,k=>{who=k;if(k==='taker'){tone='firm';$('tone').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k==='firm'))}});
+mkChips($('tone'),tones,tone,k=>tone=k);
+const v=id=>$(id).value.trim();
+function build(){
+  const n=v('name'),hi=n?`${n}, `:'',w=v('what')||'doing this',nd=v('need')||'something to change',o=v('offer');
+  let s;
+  if(tone==='soft')s=`${n?n+', I':'I'} love you, and I want to be honest with you. I can't keep ${w}. It's leaving me running on empty. I need ${nd}.${o?` What I can do is ${o}.`:''} Thank you for hearing me.`;
+  else if(tone==='clear')s=`${hi}I've realized I can't keep ${w}. Going forward, I need ${nd}.${o?` I can ${o}.`:''}`;
+  else s=`${hi}I'm not going to keep ${w}. I need ${nd}.${o?` I can ${o}.`:''}`;
+  $('script').textContent=s.charAt(0).toUpperCase()+s.slice(1);
+  const notes={taker:`<b>With someone who twists your words:</b> keep it short and say it once. Skip the long explanation, because every reason becomes something to argue with. You can say it in writing if that feels safer. If they push, repeat your one line calmly.`,parent:`<b>Caring for a parent:</b> lead with love, and remember a boundary isn't abandoning them. It's how you keep showing up without burning out.`,sibling:`<b>With a sibling:</b> name the specific task and the specific split. "Share the load" is easy to agree to and forget; "every Tuesday" is not.`,partner:`<b>With a partner:</b> choose a calm moment, not the middle of an argument, and talk about what you need rather than what they do wrong.`,child:`<b>With an adult child:</b> you can love them fully and still let them carry what's theirs to carry.`,friend:`<b>With a friend:</b> a true friend can hear "not this week" and still be your friend.`,work:`<b>At work:</b> keep it practical. State what you can deliver and by when.`};
+  $('whynote').innerHTML=`<div class="note">${notes[who]}</div>`;
+}
+['name','what','need','offer'].forEach(id=>$(id).addEventListener('input',build));build();
+$('copy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText($('script').textContent);e.target.textContent='Copied 🌹'}catch(_){e.target.textContent='Select the words above to copy'}setTimeout(()=>e.target.textContent='Copy my words',2200)});
+
+/* ---- III. Role-play ---- */
+const P=[
+ {k:"guilt",l:"Guilt trip",say:"After everything I've done for you, this is how you treat me?",g:["I'm grateful for everything you've done, and my answer is still no.","I can love you and still need this."],t:"Their guilt is an invitation, not an obligation. You don't have to accept it."},
+ {k:"anger",l:"Anger",say:"Are you kidding me? I can't believe you'd do this right now!",g:["I can hear you're upset. I'll talk about this when we're both calm.","I'm going to step away now. We can try again later."],t:"You're allowed to end a conversation that becomes unkind. Leaving is a boundary too."},
+ {k:"sensitive",l:"\"You're too sensitive\"",say:"You're being dramatic. You're way too sensitive.",g:["My feelings are real to me. The boundary stays.","You don't have to agree with it for it to matter to me."],t:"You don't need their permission for your feelings to be valid."},
+ {k:"silent",l:"Silent treatment",say:"(…no reply. Hours pass. Then days.)",g:["(Don't chase.) \"I'm here when you're ready to talk kindly.\"","Let the silence be theirs to hold, not yours to fix."],t:"Silence can be a pressure tactic. Fill the space with something that nourishes you."},
+ {k:"bargain",l:"\"Just this once\"",say:"Come on, just this once. It's only one more time.",g:["I understand it matters to you. It's still a no.","Not this time. Here's what I can do instead…"],t:"Every \"just this once\" teaches them the boundary has a door. Kindly keep it closed."},
+ {k:"twist",l:"Turning it around",say:"So now I'm the bad guy? Wow. After how you've treated ME?",g:["I'm not calling you anything. I'm telling you what I need.","We can talk about that another time. Right now I'm talking about this."],t:"When the conversation gets flipped onto you, gently bring it back to your one sentence. Repeat it as many times as you need."},
+ {k:"test",l:"Testing it later",say:"(A week later they ask again, like you never said anything.)",g:["As I said last week, I'm not able to do that.","If this keeps coming up, I'll need to step back from these conversations."],t:"A boundary lives in what you do, not just what you say. Follow through, calmly and kindly."},
+ {k:"switch",l:"The dinner switch-up",say:"I know I said you could pick dinner, but I changed my mind. Let's go to my place instead. You don't mind, right?",g:["Oh, I thought we agreed I'd pick tonight. I'd really like to go where I chose.","I hear you. Next time we can do yours. Tonight I'm keeping my choice."],t:"Notice the moment you start reading the room to decide how you should feel. That's the people-pleaser stepping in. Pause, one slow breath. Your choice still counts, even when someone else gets louder. Keep it short and warm, with no long explanation."},
+ {k:"dump",l:"The emotional dump",say:"Ugh, today was the WORST. My boss, the traffic, everyone... I can't even. And you didn't even text me back!",g:["I can hear you had a really rough day, and I'm here. I can listen for a few minutes, but I can't carry this for you.","I love you. I need a little space right now, and then I'll come sit with you."],t:"When someone you love has a hard day and doesn't know what to do with their feelings, your empathy wants to soak it all up. Notice that you're absorbing it. Breathe, and picture a soft boundary of light around you. Their feelings are real, and they're still theirs to carry. Afterward, call your energy back home to you: shake it off, wash your hands, or tap a round."},
+ {k:"vent",l:"The venting phone call",say:"Do you have a minute? You will NOT believe what happened this time...",g:["Do you want me to just listen, or would you like ideas?","I can only talk for ten minutes, but I'm with you."],t:"If you're the fixer, you'll feel the urge to solve it for them, and a lot of times you can't. Most of the time they just want to be heard. Their problem isn't yours to solve. Listening is enough, love, and it's okay to say how long you have before you start."},
+ {k:"promo",l:"Passed over again at work",say:"We went with someone else for the role this time. You're such a team player, though. We really couldn't do it without you.",g:["I'd like to talk about my growth here. I've been passed over twice, and I'd love to know exactly what you need to see from me to move up.","Could we set clear goals and check in again in 60 days?"],t:"This is often the over-giver or the perfectionist staying quiet and hoping to be noticed. Being indispensable isn't the same as being chosen. The shift is from waiting to be picked to asking clearly for what you've earned."},
+ {k:"bully",l:"Steamrolled in the meeting",say:"Okay, okay, let's not overthink this. Here's what we're actually doing.",g:["Please let me finish.","I don't appreciate being spoken to that way. Let's keep this respectful."],t:"Some workplaces reward the loudest, most dominant energy in the room, and that can come from anyone. You don't have to match it, and you don't have to shrink. No apologizing, no over-explaining. Calm, short and firm. That's grounded feminine strength meeting pushy energy, not mirroring it."},
+ {k:"money",l:"An adult child asks for money again",say:"Mom, I hate to ask, but could you help me out again this month? Just until things turn around.",g:["I love you, and I'm not able to keep covering this. Let's sit down and look at a plan together.","I can help with this one thing this time, and after that I need you to handle it."],t:"Saying no to money isn't saying no to love. Helping every time can quietly keep them from finding their own feet, and it can drain what you need for your own life. You can be generous and still have a limit."},
+ {k:"sitter",l:"The standing babysitting ask",say:"You're free Tuesday and Thursday again, right? The kids love being with you.",g:["I adore them, and I'd love to keep Tuesdays. Thursdays I'm keeping for myself now.","Let me check my week and get back to you. I'm not saying yes automatically anymore."],t:"Being free doesn't mean being available for everything. Your time is yours now, love. Time with your grandchildren is precious when it's a gift you choose, not a job you were signed up for."},
+ {k:"host",l:"Always the one who hosts",say:"So, holidays at your place again this year? You're just so good at it!",g:["Thank you, love. This year I'd like someone else to take a turn. I'm happy to bring a dish.","I'll host if we share it: everyone brings something and stays to help clean up."],t:"Being good at something doesn't make it your job forever. It's okay to pass the torch, or to ask for help carrying it. Let yourself be the guest sometimes and receive the care you always give."}
+];
+let cur=P[0];
+const show=p=>{cur=p;$('theysay').textContent=`"${p.say}"`.replace(/^"\(/,'(').replace(/\)"$/,')');$('guide').classList.add('hidden');$('push').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===p.k))};
+$('push').innerHTML=P.map(p=>`<button type="button" class="chip" data-k="${p.k}" aria-pressed="false">${esc(p.l)}</button>`).join('');
+$('push').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(P.find(p=>p.k===b.dataset.k))});
+$('shuffle').addEventListener('click',()=>{let n;do{n=P[Math.floor(Math.random()*P.length)]}while(n===cur);show(n);$('mine').value=''});
+$('reveal').addEventListener('click',()=>{const g=$('guide'),m=v('mine');g.classList.remove('hidden');
+  g.innerHTML=`<div class="oracle"><h3>Angel guidance</h3>${m?`<p class="small">You said: "${esc(m)}" 💜 Beautiful that you found your own words.</p>`:''}<p>Some ways you could answer:</p><ul class="tips">${cur.g.map(x=>`<li class="say" style="font-size:21px">${esc(x)}</li>`).join('')}</ul><div class="note"><b>Remember:</b> ${esc(cur.t)} Hand on heart, feet on the floor, one slow breath before you answer.</div></div>`});
+show(P[0]);
+
+/* ---- routing ---- */
+const views={check:'v-check',words:'v-words',practice:'v-practice',release:'v-release'};
+function route(){const h=location.hash.slice(1),k=views[h]?h:'check';Object.entries(views).forEach(([key,id])=>$(id).classList.toggle('hidden',key!==k));document.querySelectorAll('.tabs a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+k));document.querySelectorAll('.tabs a[aria-current]').forEach(a=>a.setAttribute('aria-current','page'));if(h)window.scrollTo({top:0})}
+window.addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
